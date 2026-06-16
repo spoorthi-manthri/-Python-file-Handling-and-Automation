@@ -1,0 +1,75 @@
+         Task 1: Read and Write Files (TXT/CSV)
+# Task 1: Read and Write Files
+# This script demonstrates reading from and writing to text and CSV files.
+
+import csv
+try:
+    # Writing to a text file
+    with open("sample.txt", "w") as f:
+        f.write("Hello, this is a sample text file.\n")
+        f.write("Python file handling demo.\n")
+
+    # Reading from a text file
+    with open("sample.txt", "r") as f:
+        content = f.read()
+        print("Text File Content:\n", content)
+
+    # Writing to a CSV file
+    with open("sample.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Name", "Age", "City"])
+        writer.writerow(["Alice", 25, "Hyderabad"])
+        writer.writerow(["Bob", 30, "Delhi"])
+
+    # Reading from a CSV file
+    with open("sample.csv", "r") as f:
+        reader = csv.reader(f)
+        print("\nCSV File Content:")
+        for row in reader:
+            print(row)
+except Exception as e:
+    print("Error occurred:", e)
+   Task 2: Automate File Operations (Rename, Move, Delete)
+# Task 2: Automate File Operations
+# This script demonstrates renaming, moving, and deleting files.
+
+import os
+import shutil
+
+try:
+    # Create a sample file
+    with open("demo.txt", "w") as f:
+        f.write("This file will be renamed and moved.")
+
+    # Rename the file
+    os.rename("demo.txt", "renamed_demo.txt")
+    print("File renamed successfully.")
+
+    # Move the file to a new folder
+    if not os.path.exists("backup"):
+        os.mkdir("backup")
+    shutil.move("renamed_demo.txt", "backup/renamed_demo.txt")
+    print("File moved to backup folder.")
+
+    # Delete the file
+    os.remove("backup/renamed_demo.txt")
+    print("File deleted successfully.")
+except Exception as e:
+    print("Error occurred:", e)
+       Task 3: Exception Handling Demo
+# Task 3: Exception Handling
+# This script demonstrates handling multiple exceptions with try-except.
+
+try:
+    value = input("Enter a number: ")
+    result = 10 / int(value)  # May raise ValueError or ZeroDivisionError
+    print("Result:", result)
+
+except ValueError:
+    print("Invalid input! Please enter a number.")
+except ZeroDivisionError:
+    print("Division by zero is not allowed.")
+except Exception as e:
+    print("Unexpected error:", e)
+
+
